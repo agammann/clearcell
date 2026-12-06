@@ -2,6 +2,8 @@
 
 ClearCell is a simulated parcel-sorting workcell for the QNX Global Hackathon’s Robotics & Medical category. It shows how a latched interlock handles lost sensor messages, an open guard, and a parcel jam. The workcell model uses simulated sensors and motor output.
 
+The native demo shows the QNX 8.0 guest tripping the watchdog, rejecting a restart while latched, and recovering through a reset and a separate start. [Watch the native QNX demo on YouTube (0:50)](https://www.youtube.com/watch?v=oMs2Nhbbwgc).
+
 ## Try the browser simulator
 
 Open `web/index.html` in a current browser. The simulator runs locally with the bundled WebAssembly engine. Select **Run fault demo** for the full sequence or use the operator controls to experiment.
