@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>ClearCell · Parcel sorting workcell</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="wasm-data.js"></script>
+  <script defer src="scene.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <div class="brand"><i class="brand-mark" aria-hidden="true"></i>ClearCell</div>
+      <span class="runtime">Browser simulation</span>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <h1 id="title">Parcel sorting workcell</h1>
+        <p>Operate a simulated cell and see how its safety interlock responds.</p>
+      </div>
+      <div class="intro-actions">
+        <button id="reset-lab" class="control" type="button" disabled>Reset lab</button>
+        <button id="run-demo" class="control primary" type="button" disabled>Run fault demo</button>
+      </div>
+    </section>
+    <p id="engine-error" class="notice fault" hidden role="alert"></p>
+    <dl class="status-band" aria-label="Workcell status">
+      <div><dt>Interlock</dt><dd id="interlock" data-tone="neutral">Loading</dd></div>
+      <div><dt>Conveyor</dt><dd id="conveyor" data-tone="neutral">Stopped</dd></div>
+      <div><dt>Heartbeat age</dt><dd id="heartbeat" data-tone="neutral">—</dd></div>
+      <div><dt>Parcels sorted</dt><dd id="sorted" data-tone="good">00</dd></div>
+    </dl>
+
+    <div class="layout">
+      <section class="panel cell" aria-labelledby="cell-heading">
+        <div class="panel-head">
+          <h2 id="cell-heading">Sorting cell</h2>
+          <span id="model-clock" class="panel-meta">+00.000 s</span>
+        </div>
+        <canvas id="cell-model" width="1040" height="400" role="img" aria-label="Top-down parcel conveyor, optical sensor, diverter and guarded perimeter.">The workcell diagram is drawn on a canvas.</canvas>
+        <div class="cell-footer"><span><i class="key heartbeat-key"></i>Photoeye signal</span><span><i class="key guard-key"></i>Guard perimeter</span><span>150 ms watchdog</span></div>
+      </section>
+      <section class="panel operator" aria-labelledby="operator-heading">
+        <h2 id="operator-heading">Operator controls</h2>
+        <div class="control-row" aria-label="Interlock commands">
+          <button id="command-start" class="control primary" type="button" disabled>Start</button>
+          <button id="command-stop" class="control" type="button" disabled>Stop</button>
+          <button id="command-reset" class="control" type="button" disabled>Reset latch</button>
+        </div>
+        <fieldset class="faults">
+          <legend>Fault injection</legend>
+          <label for="fault-heartbeat">Heartbeat loss<input id="fault-heartbeat" type="checkbox" disabled></label>
+          <label for="fault-guard">Guard open<input id="fault-guard" type="checkbox" disabled></label>
+          <label for="fault-jam">Parcel jam<input id="fault-jam" type="checkbox" disabled></label>
+        </fieldset>
+        <div id="interlock-note" class="notice">
+          <strong id="note-title">Starting the controller</strong>
+          <p id="note-detail">Loading the C interlock engine.</p>
+          <div id="recovery" class="recovery" hidden>
+            <div class="recovery-label"><span>Healthy samples</span><span id="recovery-value"></span></div>
+            <progress id="recovery-progress" max="500" value="0" aria-label="Healthy sample recovery window"></progress>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel timeline" aria-labelledby="timeline-heading">
+      <div class="panel-head"><h2 id="timeline-heading">Event timeline</h2><span class="panel-meta">Model time</span></div>
+      <div class="timeline-scroll" tabindex="0" aria-label="Scrollable event timeline">
+        <table>
+          <thead><tr><th scope="col">Time</th><th scope="col">Event</th><th scope="col">Detail</th></tr></thead>
+          <tbody id="event-rows"></tbody>
+        </table>
+      </div>
+    </section>
+    <p class="footnote">This simulator advances model time and runs the same C interlock used by the QNX 8.0 demo.</p>
+    <p id="announcement" class="sr-only" role="status"></p>
+  </main>
+  <noscript><p class="shell">Enable JavaScript to run the simulator.</p></noscript>
+</body>
+</html>

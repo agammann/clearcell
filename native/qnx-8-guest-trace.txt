@@ -1,0 +1,37 @@
+ClearCell QNX 8.0.0 guest trace. Captured on the QEMU 11.1.0 serial console (TCG, x86-64).
+
+ClearCell guest: QNX 8.0.0 x86pc
+[server] QNX watchdog period 20ms | supervisor=311316 | sensor=315413
+[server +0007ms] MESSAGE STOPPED motor=0 health=healthy latch=- ready_reset=0 command=- result=-
+[server +0687ms] MESSAGE RUNNING motor=1 health=healthy latch=- ready_reset=0 command=START result=accepted
+[demo] OK START enables simulated motion
+[demo] Simulating a sensor blackout with no requests on the channel.
+[server +1041ms] PULSE   TRIPPED motor=0 health=watchdog latch=watchdog ready_reset=0 command=- result=-
+[demo] OK timer pulse latched the watchdog trip
+[server +1301ms] MESSAGE TRIPPED motor=0 health=watchdog latch=watchdog ready_reset=0 command=START result=rejected
+[demo] OK START is rejected while latched
+[server +1305ms] MESSAGE TRIPPED motor=0 health=healthy latch=watchdog ready_reset=0 command=- result=-
+[server +1333ms] MESSAGE TRIPPED motor=0 health=healthy latch=watchdog ready_reset=0 command=RESET result=rejected
+[demo] OK a single fresh frame cannot reset the latch
+[server +1805ms] MESSAGE TRIPPED motor=0 health=healthy latch=watchdog ready_reset=1 command=- result=-
+[demo] OK restored inputs allow reset while motion stays disabled
+[server +2015ms] MESSAGE STOPPED motor=0 health=healthy latch=- ready_reset=0 command=RESET result=accepted
+[demo] OK RESET clears the latch without enabling motion
+[server +2017ms] MESSAGE RUNNING motor=1 health=healthy latch=- ready_reset=0 command=START result=accepted
+[demo] OK a separate START resumes motion
+[server +2019ms] MESSAGE STOPPED motor=0 health=healthy latch=- ready_reset=0 command=STOP result=accepted
+[demo] OK an operator STOP disables motion
+[server +2023ms] MESSAGE RUNNING motor=1 health=healthy latch=- ready_reset=0 command=START result=accepted
+[demo] OK START resumes after an operator stop
+[server +2025ms] MESSAGE TRIPPED motor=0 health=guard latch=guard ready_reset=0 command=- result=-
+[demo] OK an open guard trips on the sensor message
+[server +2028ms] MESSAGE TRIPPED motor=0 health=healthy latch=guard ready_reset=0 command=- result=-
+[server +2541ms] PULSE   TRIPPED motor=0 health=healthy latch=guard ready_reset=1 command=- result=-
+[server +2707ms] MESSAGE STOPPED motor=0 health=healthy latch=- ready_reset=0 command=RESET result=accepted
+[demo] OK guard recovery permits explicit reset
+[server +2709ms] MESSAGE RUNNING motor=1 health=healthy latch=- ready_reset=0 command=START result=accepted
+[demo] OK START resumes after guard recovery
+[server +2710ms] MESSAGE TRIPPED motor=0 health=jam latch=jam ready_reset=0 command=- result=-
+[demo] OK a jam also latches a safe stop
+CLEARCELL DEMO PASS
+CLEARCELL_EXIT=0
