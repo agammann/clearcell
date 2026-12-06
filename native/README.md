@@ -68,7 +68,7 @@ qemu-system-x86_64 -accel tcg -cpu max -smp 2 -m 1024 -snapshot \
   -display none -monitor none -nic none -serial stdio
 ```
 
-Wait for `CLEARCELL DEMO PASS` and `CLEARCELL_EXIT=0`. To stop the emulator from its serial console, press `Ctrl+A`, then `X`.
+Wait for `CLEARCELL DEMO PASS` and `CLEARCELL_EXIT=0`. Stop the QEMU process from the host after capturing those lines.
 
 ## Native IPC design
 
