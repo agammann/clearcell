@@ -229,7 +229,7 @@ function render() {
   byId('run-demo').disabled = automatic;
   commands[START].disabled = automatic || running;
   commands[STOP].disabled = !running;
-  commands[RESET].disabled = automatic || !latched;
+  commands[RESET].disabled = automatic || !current.canReset;
   for (const input of Object.values(inputs)) input.disabled = automatic;
   renderNotice();
   globalThis.renderClearCellScene(byId('cell-model'), { timeMs, motorEnabled: current.motorEnabled, faults, parcels });

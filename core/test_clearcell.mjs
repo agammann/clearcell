@@ -26,6 +26,7 @@ test("WebAssembly exposes the same heartbeat, trip, dwell and restart sequence",
     engine.cc_update(649, 6, 0, 0);
     assert.equal(engine.cc_motor_enabled(), 1);
     engine.cc_update(650, 7, 3, 3);
+    assert.equal(engine.cc_can_reset(), 0);
     assert.equal(engine.cc_state(), 2);
     assert.equal(engine.cc_health(), 0);
     assert.equal(engine.cc_trip_reason(), 2);
@@ -38,10 +39,14 @@ test("WebAssembly exposes the same heartbeat, trip, dwell and restart sequence",
     assert.equal(engine.cc_can_reset(), 1);
     assert.equal(engine.cc_healthy_ms(), 500);
     engine.cc_update(1151, 0, 0, 3);
+    assert.equal(engine.cc_command_result(), 1);
+    assert.equal(engine.cc_can_reset(), 0);
     assert.equal(engine.cc_state(), 0);
     assert.equal(engine.cc_motor_enabled(), 0);
     assert.equal(engine.cc_can_start(), 1);
     engine.cc_update(1152, 0, 0, 1);
+    assert.equal(engine.cc_command_result(), 1);
+    assert.equal(engine.cc_state(), 1);
     assert.equal(engine.cc_motor_enabled(), 1);
 });
 
