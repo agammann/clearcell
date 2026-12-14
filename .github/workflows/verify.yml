@@ -1,0 +1,30 @@
+name: C interlock and bundled WebAssembly
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238 # v6.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: C interlock and bundled WebAssembly
+        shell: bash
+        run: |
+          cc -std=c11 -Wall -Wextra -Wpedantic -Werror core/clearcell.c core/test_clearcell.c -o "$RUNNER_TEMP/clearcell-test"
+          "$RUNNER_TEMP/clearcell-test"
+          node --test core/test_clearcell.mjs
+          node --check web/app.js
+          node build-web.mjs "$RUNNER_TEMP/ClearCell.html"
+          git diff --exit-code -- web/wasm-data.js
