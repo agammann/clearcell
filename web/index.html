@@ -22,10 +22,11 @@
       <div>
         <h1 id="title">Parcel sorting workcell</h1>
         <p>Operate a simulated cell and see how its safety interlock responds.</p>
+        <p id="demo-outcome">The demo ends with three parcels sorted and the conveyor stopped.</p>
       </div>
       <div class="intro-actions">
         <button id="reset-lab" class="control" type="button" disabled>Reset lab</button>
-        <button id="run-demo" class="control primary" type="button" disabled>Run fault demo</button>
+        <button id="run-demo" aria-describedby="demo-outcome" class="control primary" type="button" disabled>Run fault demo</button>
       </div>
     </section>
     <p id="engine-error" class="notice fault" hidden role="alert"></p>
