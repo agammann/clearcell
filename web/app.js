@@ -183,6 +183,20 @@ function advanceParcels() {
   }
 }
 
+function resetReason(current, automatic) {
+  if (!automatic && current.canReset) return 'Reset available. The conveyor will stay stopped.';
+  const reasons = [];
+  if (automatic) reasons.push('The demo controls Reset.');
+  if (current.state !== TRIPPED) reasons.push('No trip is latched.');
+  if (faults.heartbeat) reasons.push('Restore the heartbeat.');
+  if (faults.guard) reasons.push('Close the guard.');
+  if (faults.jam) reasons.push('Clear the parcel jam.');
+  if (!current.canReset && (current.health !== HEALTHY || current.healthyMs < HOLD_MS)) {
+    reasons.push('Wait for ' + HOLD_MS + ' ms of healthy samples.');
+  }
+  return 'Reset unavailable. ' + reasons.join(' ');
+}
+
 function renderNotice() {
   const current = observations;
   let title = 'Ready to start';
@@ -230,6 +244,7 @@ function render() {
   commands[START].disabled = automatic || running;
   commands[STOP].disabled = !running;
   commands[RESET].disabled = automatic || !current.canReset;
+  setText('reset-reason', resetReason(current, automatic));
   for (const input of Object.values(inputs)) input.disabled = automatic;
   renderNotice();
   globalThis.renderClearCellScene(byId('cell-model'), { timeMs, motorEnabled: current.motorEnabled, faults, parcels });
@@ -305,4 +320,5 @@ boot().catch((error) => {
   setText('engine-error', 'ClearCell could not load the interlock engine. ' + error.message);
   byId('engine-error').hidden = false;
   setText('interlock', 'Offline');
+  setText('reset-reason', 'Reset unavailable. The interlock engine is offline.');
 });

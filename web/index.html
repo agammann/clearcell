@@ -50,8 +50,9 @@
         <div class="control-row" aria-label="Interlock commands">
           <button id="command-start" class="control primary" type="button" disabled>Start</button>
           <button id="command-stop" class="control" type="button" disabled>Stop</button>
-          <button id="command-reset" class="control" type="button" disabled>Reset latch</button>
+          <button id="command-reset" class="control" type="button" aria-describedby="reset-reason" disabled>Reset latch</button>
         </div>
+        <p id="reset-reason" role="status">Reset unavailable while the interlock loads.</p>
         <fieldset class="faults">
           <legend>Fault injection</legend>
           <label for="fault-heartbeat">Heartbeat loss<input id="fault-heartbeat" type="checkbox" disabled></label>

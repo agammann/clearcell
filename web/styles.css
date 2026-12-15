@@ -64,6 +64,7 @@ canvas { width: 100%; height: auto; display: block; aspect-ratio: 1040 / 400; bo
 .guard-key { border-top: 2px dashed var(--amber); }
 .operator { padding: 10px 16px 14px; }
 .control-row { display: grid; grid-template-columns: 1fr 1fr 1.32fr; gap: 8px; margin: 15px 0 16px; }
+#reset-reason { margin: -6px 0 12px; color: var(--muted); font-size: .9rem; }
 .control-row .control { padding-inline: 6px; white-space: nowrap; }
 .faults { margin: 0; padding: 0; border: 0; border-top: 1px solid var(--rule); padding-top: 11px; min-inline-size: 0; }
 .faults legend { float: left; width: 100%; font-weight: 700; font-size: 1.08rem; padding: 0 0 5px; }
