@@ -61,11 +61,12 @@ function metric(id, text, tone) {
   if (node.dataset.tone !== tone) node.dataset.tone = tone;
 }
 
-function addEvent(event, detail, tone = '') {
-  events.unshift({ time: modelTime(), event, detail, tone });
+function addEvent(event, detail, tone = '', id) {
+  events.unshift({ time: modelTime(), event, detail, tone, id });
   if (events.length > 60) events.length = 60;
   const rows = events.map((entry) => {
     const row = document.createElement('tr');
+    if (entry.id) row.id = entry.id;
     if (entry.tone) row.dataset.tone = entry.tone;
     for (const label of [entry.time, entry.event, entry.detail]) {
       const cell = document.createElement('td');
@@ -75,6 +76,13 @@ function addEvent(event, detail, tone = '') {
     return row;
   });
   byId('event-rows').replaceChildren(...rows);
+  const reset = byId('demo-reset');
+  const link = byId('review-demo');
+  link.hidden = !reset || !byId('demo-restart') || !byId('demo-complete');
+  if (!link.hidden) {
+    reset.tabIndex = -1;
+    reset.setAttribute('aria-describedby', 'demo-restart');
+  }
   if (tone) setText('announcement', event + '. ' + detail);
 }
 
@@ -117,8 +125,11 @@ function recordEngineEvents(previous, current, command) {
   }
   if (!command) return;
   if (current.command === ACCEPTED) {
-    if (command === RESET) addEvent('Latch reset', 'Reset accepted. The conveyor is still stopped.', 'good');
-    if (command === START) addEvent('Conveyor enabled', 'Start accepted. Parcels can move.', 'good');
+    const demo = demoIndex !== null;
+    if (command === RESET) addEvent('Latch reset', 'Reset accepted. The conveyor is still stopped.', 'good',
+      demo ? 'demo-reset' : undefined);
+    if (command === START) addEvent('Conveyor enabled', 'Start accepted. Parcels can move.', 'good',
+      demo && byId('demo-reset') ? 'demo-restart' : undefined);
     if (command === STOP) addEvent('Conveyor stopped', 'Stop accepted. Parcel positions are held.');
     return;
   }
@@ -162,7 +173,7 @@ const walkthrough = [
   { at: 5525, run: () => updateEngine(START) },
   { at: 7400, run: () => {
     updateEngine(STOP);
-    addEvent('Demo complete', 'The trip, held latch, reset, and explicit restart are recorded below.', 'good');
+    addEvent('Demo complete', 'The trip, held latch, reset, and explicit restart are recorded below.', 'good', 'demo-complete');
   } },
 ];
 
@@ -309,6 +320,12 @@ async function boot() {
       render();
     });
   }
+  byId('review-demo').addEventListener('click', (event) => {
+    event.preventDefault();
+    const reset = byId('demo-reset');
+    reset.focus({ preventScroll: true });
+    reset.scrollIntoView({ block: 'end' });
+  });
   byId('reset-lab').addEventListener('click', () => startLab());
   byId('reset-lab').disabled = false;
   byId('run-demo').addEventListener('click', () => startLab(true));

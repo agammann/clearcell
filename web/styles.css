@@ -35,6 +35,7 @@ h1 { font-size: clamp(2rem, 3.25vw, 2.7rem); line-height: 1.14; letter-spacing: 
 h2 { font-size: 1.42rem; line-height: 1.18; font-weight: 700; letter-spacing: -.012em; }
 .intro { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 0 13px 20px; }
 .intro p { margin-top: 4px; font-size: clamp(.92rem, 1.35vw, 1.14rem); color: var(--muted); }
+#review-demo { color: var(--green); }
 .intro-actions { display: flex; gap: 14px; flex: none; }
 .control { min-height: 40px; padding: 5px 12px; border: 1px solid #a0b7c6; border-radius: 7px; background: #101e28; color: var(--text); font-weight: 680; cursor: pointer; }
 .control:hover:not(:disabled) { background: #193340; border-color: var(--text); }
@@ -89,6 +90,8 @@ progress::-webkit-progress-value { background: var(--green); }
 progress::-moz-progress-bar { background: var(--green); }
 .timeline { margin-top: 18px; padding-bottom: 9px; }
 .timeline-scroll { overflow: auto; max-height: 214px; margin: 0 10px; border: 1px solid var(--rule); border-radius: 3px; scrollbar-color: #4e697d #152631; }
+#demo-reset { outline-offset: -2px; scroll-margin-bottom: 8px; }
+#event-rows:focus-within :is(#demo-reset, #demo-restart) { background: #193140; }
 table { width: 100%; min-width: 515px; border-collapse: separate; border-spacing: 0; text-align: left; font: .84rem/1.4 var(--mono); }
 th, td { padding: 6px 13px; }
 th { position: sticky; top: 0; z-index: 1; background: #193140; font-family: "Segoe UI", sans-serif; font-size: .86rem; }
@@ -131,6 +134,9 @@ tr[data-tone="warn"] td:nth-child(2) { color: var(--amber); }
   .cell-footer { gap: 5px 11px; padding-inline: 10px; font-size: .67rem; }
   .operator { padding-inline: 11px; }
   .control-row { margin-block: 12px; }
+}
+@media (max-width: 570px) {
+  .timeline-scroll { max-height: 250px; }
   table { min-width: 0; table-layout: fixed; font-size: .73rem; }
   th, td { padding: 6px; vertical-align: top; }
   th:first-child, td:first-child { width: 76px; }
