@@ -130,7 +130,7 @@ function recordEngineEvents(previous, current, command) {
       demo ? 'demo-reset' : undefined);
     if (command === START) addEvent('Conveyor enabled', 'Start accepted. Parcels can move.', 'good',
       demo && byId('demo-reset') ? 'demo-restart' : undefined);
-    if (command === STOP) addEvent('Conveyor stopped', 'Stop accepted. Parcel positions are held.');
+    if (command === STOP) addEvent('Conveyor stopped', 'Stop accepted. Parcel positions are held.', 'neutral');
     return;
   }
   if (command === START) {
