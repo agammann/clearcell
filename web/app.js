@@ -255,6 +255,7 @@ function render() {
   commands[START].disabled = automatic || running;
   commands[STOP].disabled = !running;
   commands[RESET].disabled = automatic || !current.canReset;
+  setText('start-reason', automatic ? 'Start unavailable during the automatic demo.' : running ? 'Start unavailable: the conveyor is already running.' : latched ? (current.canReset ? 'Start blocked: the trip is still latched. Reset the latch first, then press Start separately.' : 'Start blocked: the trip is still latched. Clear the fault, wait for 500 ms of healthy samples, then reset the latch.') : current.canStart ? 'Start available: the conveyor is stopped and sensor inputs are healthy.' : 'Start blocked: wait for 500 ms of healthy samples.');
   setText('reset-reason', resetReason(current, automatic));
   for (const input of Object.values(inputs)) input.disabled = automatic;
   renderNotice();
@@ -337,5 +338,6 @@ boot().catch((error) => {
   setText('engine-error', 'ClearCell could not load the interlock engine. ' + error.message);
   byId('engine-error').hidden = false;
   setText('interlock', 'Offline');
+  setText('start-reason', 'Start unavailable. The interlock engine is offline.');
   setText('reset-reason', 'Reset unavailable. The interlock engine is offline.');
 });

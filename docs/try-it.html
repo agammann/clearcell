@@ -96,7 +96,7 @@ canvas { width: 100%; height: auto; display: block; aspect-ratio: 1040 / 400; bo
 .guard-key { border-top: 2px dashed var(--amber); }
 .operator { padding: 10px 16px 14px; }
 .control-row { display: grid; grid-template-columns: 1fr 1fr 1.32fr; gap: 8px; margin: 15px 0 16px; }
-#reset-reason { margin: -6px 0 12px; color: var(--muted); font-size: .9rem; }
+#start-reason, #reset-reason { margin: -6px 0 12px; color: var(--muted); font-size: .9rem; }
 .control-row .control { padding-inline: 6px; white-space: nowrap; }
 .faults { margin: 0; padding: 0; border: 0; border-top: 1px solid var(--rule); padding-top: 11px; min-inline-size: 0; }
 .faults legend { float: left; width: 100%; font-weight: 700; font-size: 1.08rem; padding: 0 0 5px; }
@@ -222,10 +222,11 @@ tr[data-tone="warn"] td:nth-child(2) { color: var(--amber); }
       <section class="panel operator" aria-labelledby="operator-heading">
         <h2 id="operator-heading">Operator controls</h2>
         <div class="control-row" aria-label="Interlock commands">
-          <button id="command-start" class="control primary" type="button" disabled>Start</button>
+          <button id="command-start" class="control primary" type="button" aria-describedby="start-reason" disabled>Start</button>
           <button id="command-stop" class="control" type="button" disabled>Stop</button>
           <button id="command-reset" class="control" type="button" aria-describedby="reset-reason" disabled>Reset latch</button>
         </div>
+        <p id="start-reason" role="status">Start unavailable while the interlock loads.</p>
         <p id="reset-reason" role="status">Reset unavailable while the interlock loads.</p>
         <fieldset class="faults">
           <legend>Fault injection</legend>
@@ -862,6 +863,7 @@ function render() {
   commands[START].disabled = automatic || running;
   commands[STOP].disabled = !running;
   commands[RESET].disabled = automatic || !current.canReset;
+  setText('start-reason', automatic ? 'Start unavailable during the automatic demo.' : running ? 'Start unavailable: the conveyor is already running.' : latched ? (current.canReset ? 'Start blocked: the trip is still latched. Reset the latch first, then press Start separately.' : 'Start blocked: the trip is still latched. Clear the fault, wait for 500 ms of healthy samples, then reset the latch.') : current.canStart ? 'Start available: the conveyor is stopped and sensor inputs are healthy.' : 'Start blocked: wait for 500 ms of healthy samples.');
   setText('reset-reason', resetReason(current, automatic));
   for (const input of Object.values(inputs)) input.disabled = automatic;
   renderNotice();
@@ -944,6 +946,7 @@ boot().catch((error) => {
   setText('engine-error', 'ClearCell could not load the interlock engine. ' + error.message);
   byId('engine-error').hidden = false;
   setText('interlock', 'Offline');
+  setText('start-reason', 'Start unavailable. The interlock engine is offline.');
   setText('reset-reason', 'Reset unavailable. The interlock engine is offline.');
 });
 

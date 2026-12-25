@@ -60,3 +60,28 @@ test('fault demo retains recovery order and final announcement', async () => {
     assert.match(await page.locator('#announcement').textContent(), /^Demo complete\./);
   });
 });
+
+test('latched Start rejection explains the recovery sequence without enabling the conveyor', async () => {
+  await inSimulator(async (page) => {
+    const status = page.locator('#start-reason[role="status"]');
+    const conveyor = page.locator('#conveyor');
+    const start = page.getByRole('button', { name: 'Start', exact: true });
+    await page.waitForFunction(() => document.querySelector('#interlock').textContent === 'Ready');
+    await start.click();
+    await page.waitForFunction(() => document.querySelector('#conveyor').textContent === 'Enabled');
+    await page.getByLabel('Guard open').check();
+    await page.waitForFunction(() => document.querySelector('#interlock').textContent === 'Tripped');
+    assert.match(await status.textContent(), /Start blocked: the trip is still latched/);
+    await start.click();
+    assert.match(await page.locator('#event-rows').textContent(), /Start rejected/);
+    assert.equal(await conveyor.textContent(), 'Stopped');
+    await page.getByLabel('Guard open').uncheck();
+    await page.waitForFunction(() => document.querySelector('#start-reason').textContent.includes('Reset the latch first'));
+    assert.equal(await conveyor.textContent(), 'Stopped');
+    await page.getByRole('button', { name: 'Reset latch' }).click();
+    await page.waitForFunction(() => document.querySelector('#interlock').textContent === 'Ready');
+    assert.equal(await conveyor.textContent(), 'Stopped');
+    await start.click();
+    await page.waitForFunction(() => document.querySelector('#conveyor').textContent === 'Enabled');
+  });
+});

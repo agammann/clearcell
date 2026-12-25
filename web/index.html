@@ -52,10 +52,11 @@
       <section class="panel operator" aria-labelledby="operator-heading">
         <h2 id="operator-heading">Operator controls</h2>
         <div class="control-row" aria-label="Interlock commands">
-          <button id="command-start" class="control primary" type="button" disabled>Start</button>
+          <button id="command-start" class="control primary" type="button" aria-describedby="start-reason" disabled>Start</button>
           <button id="command-stop" class="control" type="button" disabled>Stop</button>
           <button id="command-reset" class="control" type="button" aria-describedby="reset-reason" disabled>Reset latch</button>
         </div>
+        <p id="start-reason" role="status">Start unavailable while the interlock loads.</p>
         <p id="reset-reason" role="status">Reset unavailable while the interlock loads.</p>
         <fieldset class="faults">
           <legend>Fault injection</legend>
