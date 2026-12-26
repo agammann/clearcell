@@ -6,7 +6,11 @@ The native demo shows the QNX 8.0 guest tripping the watchdog, rejecting a resta
 
 ## Try the browser simulator
 
-Open `web/index.html` in a current browser. The simulator runs locally with the bundled WebAssembly engine. Select **Run fault demo** for the full sequence or use the operator controls to experiment.
+**[Run the sorting cell in your browser](https://project-demos.alx21.chatgpt.site/clearcell/)**. Choose **Run fault demo** to watch the conveyor stop, recover and sort three parcels. No QNX installation is needed.
+
+![Heartbeat loss trips the interlock and stops the conveyor while parcels are still on the belt.](docs/heartbeat-trip.jpg)
+
+For offline use, [download the source ZIP](https://github.com/agammann/clearcell/archive/refs/heads/main.zip), extract it and open `web/index.html`. The simulator runs locally with the bundled WebAssembly engine. To try the sequence yourself, use the operator controls.
 
 1. Press **Start** after the sensor stream has held healthy for 500 ms. The parcels move through the diverter and the sorted count increases.
 2. Enable **Heartbeat loss**. At 150 ms without a fresh sample, the interlock trips and the conveyor stops. Press **Start** to see the rejection in the event timeline.
@@ -39,6 +43,8 @@ Run the checked-in WebAssembly tests with Node.js 20+.
 ```sh
 node --test core/test_clearcell.mjs
 ```
+
+With Playwright and Chromium installed, run `node --test web/test_browser.mjs` to check the controls, fault recovery and live announcements. These tests open the local HTML file directly.
 
 The native C core can also be tested with a C11 compiler on Linux.
 
